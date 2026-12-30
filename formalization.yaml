@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: erdos_878_triple_log_upper
+  description: Lean 4 formalization of Erdős's triple-logarithmic upper bound H(x)
+    = O(x log log log x) for Erdős Problem 878.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11N36
+sources:
+- title: On two unconventional number theoretic functions and on some related problems
+  authors:
+  - Paul Erdős
+  location: Calcutta Mathematical Society Diamond-Jubilee Commemoration Volume (1908–1968),
+    Part II, 1984, pp. 113–121
+  type: paper
+  relationship: formalizes
+  note: Proves the triple-logarithmic upper bound H(x) = O(x log log log x) for the
+    average sum H(x) = ∑_{1 ≤ n < x} f(n)/n where f(n) = ∑_{p ∣ n} p^{⌊log_p n⌋}.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/878.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/878.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos878.erdos_878.variants.H_upper_triple_log.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/878.lean
+  relationship: adapts
+  note: Adapted Erdos878.erdos_878.variants.H_upper_triple_log from upstream commit
+    53841f2d323f80ce0df7791e2462271084acc89e.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos878.erdos_878.variants.H_upper_triple_log
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos878
+  statements:
+  - name: erdos_878.variants.H_upper_triple_log
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/878.lean at
+      commit 53841f2d323f80ce0df7791e2462271084acc89e.

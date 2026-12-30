@@ -1,0 +1,15 @@
+name: Palomar Preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  palomar-preflight:
+    uses: palomar-registry/PalomarSubmission/.github/workflows/palomar-preflight.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
